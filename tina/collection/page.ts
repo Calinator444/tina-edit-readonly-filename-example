@@ -14,6 +14,10 @@ const Page: Collection = {
   path: 'content/pages',
   format: 'mdx',
   ui: {
+    filename: {
+      readonly: true,
+      slugify: (values)=> values.title
+    },
     router: ({ document }) => {
       const filepath = document._sys.breadcrumbs.join('/');
       if (filepath === 'home') {
@@ -23,6 +27,12 @@ const Page: Collection = {
     },
   },
   fields: [
+    {
+      type: 'string',
+      name: 'title',
+      required: true,
+      label: 'Title',
+    },
     {
       type: 'object',
       list: true,
